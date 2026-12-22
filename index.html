@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Merry Christmas, Rain!</title>
+  <meta name="description" content="Three presents under a Christmas tree of pink tulips.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+
+  <!-- Main Christmas Tree View -->
+  <main id="christmas">
+    <h1 id="title">Merry Christmas</h1>
+    <div id="pine">
+      <canvas id="ascii" role="img" aria-label="A rotating Christmas tree made of text characters, with pink tulips, red garland and a gold star. Drag to turn it or tap to replay."></canvas>
+      <div id="parcels" role="group" aria-label="Three Christmas presents">
+        <button class="present" aria-label="Open present 1">
+          <canvas width="280" height="280" aria-hidden="true"></canvas>
+        </button>
+        <button id="open-mail" class="present" aria-label="Open present 2" aria-haspopup="dialog" aria-controls="mail">
+          <canvas width="280" height="280" aria-hidden="true"></canvas>
+        </button>
+        <button class="present" aria-label="Open present 3">
+          <canvas width="280" height="280" aria-hidden="true"></canvas>
+        </button>
+      </div>
+    </div>
+    <p id="tap">Tap a present to open it</p>
+  </main>
+
+  <!-- Unwrap Animation Overlay -->
+  <button type="button" id="unwrap" hidden aria-label="Skip gift opening">
+    <canvas aria-hidden="true"></canvas>
+  </button>
+
+  <!-- 3D Flowers View -->
+  <div id="flowers" hidden>
+    <canvas id="gl" role="img" aria-label="Seven pink tulips tied with a blush-pink ribbon."></canvas>
+    <h2 id="badge">flowers for you</h2>
+    <div id="hint">
+      <span class="desktop">Drag to rotate<i>·</i>Scroll to zoom</span>
+      <span class="mobile">Drag to rotate<i>·</i>Pinch to zoom</span>
+    </div>
+  </div>
+
+  <!-- Surprise Heart View -->
+  <section id="surprise" hidden aria-label="A surprise for Rain">
+    <div id="sky">
+      <span id="name">Rain</span>
+    </div>
+    <p id="signature">Lince ♡</p>
+  </section>
+
+  <!-- Return to Tree Button -->
+  <button id="exit" hidden aria-label="Return to the Christmas tree"></button>
+
+  <!-- Letter Dialog -->
+  <dialog id="mail" aria-label="A letter for you">
+    <div id="mail-actions">
+      <button type="button" id="replay-mail" class="mail-action">Read now</button>
+      <button type="button" id="close-mail" class="mail-action" autofocus aria-label="Close letter and return to tree">
+        <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+          <path d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mail-reader" tabindex="0" role="region" aria-label="Letter">
+      <div id="mail-scene">
+        <canvas id="mail-canvas" aria-hidden="true"></canvas>
+        <div id="letter">
+          <div id="tulip-space" aria-hidden="true"></div>
+          <!-- Edit your letter below. Each <p> is a separate paragraph. -->
+          <article id="note" lang="fil" aria-labelledby="greeting">
+            <h1 id="greeting">Merry Christmas, Rain!</h1>
+            <p>Have a happy holidays! This Christmas, I have to tell you something.</p>
+            <p>Actually, nakaraan ko pa sanang balak sabihin 'to pero di lang ako makatiempo. Nung time na naglalaro tayo ng truth or dare sa staycation, may lie akong nasabi nun.</p>
+            <p>Ang totoo kasi, nagkakagusto na ako sa’yo.</p>
+            <p>Torpe at mahiyain lang talaga ako, tsaka ayoko ring maging awkward yung hang out natin nun. Ayoko rin namang kulitin ka masyado kasi nabanggit din ni Aye na ayaw mo nang kinukulit ka nang todo.</p>
+            <p>Ayan lang naman, thank you! Alam kong hindi sapat ang words kaya ipapakita ko through actions.</p>
+            <p>I hope as we go further, ma-process mo rin yung feelings mo and ma-accept mo ako for who I am. I’m happy to get to know you more, and I hope you find this genuine.</p>
+            <div id="signoff">Lince ♡</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p style="position:fixed;inset:40% 10%;color:white;text-align:center">Enable JavaScript to view the flowers and letter.</p>
+  </noscript>
+
+  <!-- Music Control & Audio Element -->
+  <button type="button" id="sound" class="sound" aria-label="Play Take A Chance With Me by NIKI" title="Take A Chance With Me · NIKI">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+      <g class="note">
+        <path d="M8 5.5 21 2.6v3.9L8 9.4z"/>
+        <path d="M9 7v11m11-13v10" stroke="currentColor" stroke-width="2"/>
+        <ellipse cx="6.4" cy="18.4" rx="3.6" ry="2.9" transform="rotate(-19 6.4 18.4)"/>
+        <ellipse cx="17.4" cy="15.4" rx="3.6" ry="2.9" transform="rotate(-19 17.4 15.4)"/>
+      </g>
+      <path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+    </svg>
+  </button>
+
+  <audio hidden id="song" autoplay loop playsinline preload="auto" src="audio/take-a-chance-with-me.m4a"></audio>
+
+  <script src="js/math.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/presents.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/opening.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
