@@ -26,8 +26,8 @@ function createOpening(screen, gifts, motion) {
   const colors = [
     ...gifts.map(gift => gift.paper),
     ...gifts.map(gift => gift.ribbon),
-    [196, 167, 251], [255, 216, 230], [255, 116, 164], [255, 249, 237],
-    [95, 54, 109], [255, 52, 107], [135, 219, 255], [255, 207, 121], [142, 255, 209]
+    [196, 167, 251], [235, 219, 255], [184, 117, 255], [255, 249, 237],
+    [68, 42, 107], [138, 57, 243], [135, 219, 255], [255, 207, 121], [142, 255, 209]
   ];
 
   const sheet = document.createElement('canvas');
@@ -59,9 +59,9 @@ function createOpening(screen, gifts, motion) {
   light.width = light.height = 192;
   const lp = light.getContext('2d');
   const glow = lp.createRadialGradient(96, 96, 0, 96, 96, 96);
-  glow.addColorStop(0, '#ff568a');
-  glow.addColorStop(.32, '#f6347980');
-  glow.addColorStop(1, '#e8126b00');
+  glow.addColorStop(0, '#c289ff');
+  glow.addColorStop(.32, '#a04aff80');
+  glow.addColorStop(1, '#7012e800');
   lp.fillStyle = glow;
   lp.fillRect(0, 0, 192, 192);
 

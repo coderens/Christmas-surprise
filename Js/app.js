@@ -3,9 +3,9 @@
 // Each gift has one button, one wrapping style and one destination.
 function startChristmasCard() {
   const gifts = [
-    { name: 'flowers', paper: [92, 124, 255], ribbon: [255, 80, 145], height: 1.68, yaw: -.48 },
-    { name: 'letter',  paper: [248, 37, 82],  ribbon: [255, 201, 95], height: 1.56, yaw: .29 },
-    { name: 'heart',   paper: [179, 83, 236], ribbon: [255, 193, 218], height: 1.88, yaw: .68 }
+    { name: 'flowers', paper: [92, 124, 255], ribbon: [207, 141, 255], height: 1.68, yaw: -.48 },
+    { name: 'letter',  paper: [248, 44, 43],  ribbon: [255, 201, 95], height: 1.56, yaw: .29 },
+    { name: 'heart',   paper: [179, 83, 236], ribbon: [230, 204, 255], height: 1.88, yaw: .68 }
   ];
   const byId = id => document.getElementById(id);
   const home = byId('christmas');
@@ -36,7 +36,7 @@ function startChristmasCard() {
   function showHeart() {
     heart.hidden = false;
     byId('sky').prepend(canvas);
-    canvas.setAttribute('aria-label', 'A heart of pink lights for Rain.');
+    canvas.setAttribute('aria-label', 'A heart of purple lights for Rain.');
     heart.classList.remove('in');
     void heart.offsetWidth;
     heart.classList.add('in');
@@ -53,7 +53,7 @@ function startChristmasCard() {
       flowers.hidden = false;
       flowers.inert = true;
       flowers.prepend(canvas);
-      canvas.setAttribute('aria-label', 'Seven pink tulips tied with a blush-pink ribbon. Drag to rotate.');
+      canvas.setAttribute('aria-label', 'Seven purple tulips tied with a lavender ribbon. Drag to rotate.');
       particles.show('flowers');
     }
   }

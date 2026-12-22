@@ -11,7 +11,7 @@ html, body {
   width: 100%;
   height: 100%;
   background: #000;
-  color: #ffcede;
+  color: #e4d3ff;
   overflow: hidden;
   font-family: system-ui, sans-serif;
 }
@@ -38,7 +38,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid #ffc2db;
+  outline: 2px solid #d8baff;
   outline-offset: 4px;
 }
 
@@ -61,11 +61,11 @@ button:focus-visible {
 
 #title {
   font: italic 400 min(7.75dvh, 11.2vw)/1.16 Georgia, 'Times New Roman', serif;
-  color: #ffe0e9;
+  color: #efe1ff;
   letter-spacing: -.045em;
   margin: 0;
   text-align: center;
-  text-shadow: 0 0 19px #f6498652, 0 0 52px #ff369552;
+  text-shadow: 0 0 19px #9f52ff65, 0 0 52px #8643ff54;
   white-space: nowrap;
 }
 
@@ -157,7 +157,7 @@ button:focus-visible {
 
 #tap {
   margin: 1dvh 0 0;
-  color: #d7b6c5;
+  color: #cdbde1;
 }
 
 #flowers {
@@ -181,7 +181,7 @@ button:focus-visible {
 #badge {
   margin: 0;
   font-size: .9375rem;
-  color: #ffc3d8dd;
+  color: #dabfff;
   letter-spacing: .17em;
   line-height: 44px;
 }
@@ -194,7 +194,7 @@ button:focus-visible {
 
 #hint i {
   font-style: normal;
-  color: #dc80a5;
+  color: #b081e6;
   margin: 0 .75em;
 }
 
@@ -207,10 +207,10 @@ button:focus-visible {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid #efb7d141;
+  border: 1px solid #c5a0fa50;
   border-radius: 50%;
-  color: #f8dce8;
-  background: #150d18ce;
+  color: #ece0ff;
+  background: #130c20ce;
 }
 
 #exit:after,
@@ -262,8 +262,8 @@ button:focus-visible {
   left: 50%;
   transform: translate(-50%, -50%) rotate(-6deg);
   font: italic min(16vw, 9.6dvh)/1 Georgia, serif;
-  color: #ffcedd;
-  text-shadow: 0 0 26px #ff3077a8;
+  color: #e6d4ff;
+  text-shadow: 0 0 26px #9647ffa8;
   pointer-events: none;
 }
 
@@ -279,7 +279,7 @@ button:focus-visible {
 #signature {
   font: italic 400 clamp(1rem, 2.8dvh, 1.75rem)/1.1 Georgia, serif;
   margin: 0;
-  color: #ffabca;
+  color: #cdadff;
   pointer-events: none;
 }
 
@@ -416,9 +416,9 @@ button:focus-visible {
 }
 
 .mail-action {
-  color: #f8dce8;
-  background: #150d18d9;
-  border: 1px solid #efb7d141;
+  color: #ece0ff;
+  background: #130c20d9;
+  border: 1px solid #c5a0fa50;
   border-radius: 2rem;
   min-height: 44px;
   min-width: 44px;
@@ -451,7 +451,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  scrollbar-color: #875476 #090508;
+  scrollbar-color: #715397 #080610;
   scrollbar-width: thin;
   overscroll-behavior: contain;
   outline: none;
@@ -500,7 +500,7 @@ button:focus-visible {
   opacity: 0;
   transform: translateY(13px);
   font-family: Georgia, 'Times New Roman', serif;
-  color: #efe4e8;
+  color: #f0eaf9;
   transition: opacity .74s ease, transform .85s ease;
   visibility: hidden;
   user-select: text;
@@ -519,7 +519,7 @@ button:focus-visible {
   margin: 0 0 1.05rem;
   font-weight: 400;
   font-style: italic;
-  color: #ffc5d3;
+  color: #d9bcff;
   font-size: clamp(2.35rem, 4vw, 3.5rem);
   line-height: 1.12;
   letter-spacing: -.03em;
@@ -536,7 +536,7 @@ button:focus-visible {
 
 #signoff {
   margin-top: 1em;
-  color: #ffa9c3;
+  color: #c9a5ff;
   font: italic 1.2em Georgia, serif;
 }
 
@@ -618,9 +618,9 @@ button:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #ffc6d9;
-  background: #1a0d15c7;
-  border: 1px solid #efaac54a;
+  color: #d8c6ff;
+  background: #180e25c7;
+  border: 1px solid #c29aff56;
   pointer-events: auto;
 }
 
@@ -640,8 +640,8 @@ button:focus-visible {
 }
 
 .sound.playing {
-  color: #ff96ba;
-  box-shadow: 0 0 18px #ff78ac26;
+  color: #c099ff;
+  box-shadow: 0 0 18px #a277ff33;
 }
 
 #sound {

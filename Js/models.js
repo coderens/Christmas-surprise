@@ -105,7 +105,7 @@ function* buildParticleModel(kind) {
       if (dx < 0.24 || dx > 1.4) continue;
       const z = Math.min(a[2], b[2]) - rnd(0.22, 0.54);
       const g = rnd(0.3, 0.85);
-      const col = [g, g * .43, g * .64];
+      const col = [g * .72, g * .45, g];
       put(links, [a[0], a[1], z], col, [0, 0, 0], rand(), 0);
       put(links, [b[0], b[1], z], col, [0, 0, 0], rand(), 0);
       made++;
@@ -193,10 +193,10 @@ function* buildParticleModel(kind) {
     const { c, a, L, open, tone, base } = f;
     const fr = frame(c, a);
     const colors = [
-      [[.49, .036, .18], [1, .25, .52], [1, .77, .86]],
-      [[.56, .052, .23], [1, .36, .60], [1, .83, .90]],
-      [[.46, .026, .20], [.98, .20, .51], [1, .70, .83]],
-      [[.56, .09, .22], [1, .48, .66], [1, .89, .92]]
+      [[.23, .035, .51], [.65, .28, 1], [.89, .79, 1]],
+      [[.33, .056, .57], [.77, .39, 1], [.94, .85, 1]],
+      [[.19, .032, .47], [.57, .23, .99], [.84, .73, 1]],
+      [[.29, .10, .58], [.73, .51, 1], [.95, .90, 1]]
     ][tone];
 
     for (let k = 0; k < 6; k++) {
@@ -256,7 +256,7 @@ function* buildParticleModel(kind) {
       }
 
       for (const v of [-1, 1]) strand(u => petal(u, v), 46, mul(colors[2], .83), .18);
-      strand(u => petal(1, 2 * u - 1), 64, mix3(colors[2], [1, .94, .96], .43), .13);
+      strand(u => petal(1, 2 * u - 1), 64, mix3(colors[2], [.98, .95, 1], .43), .13);
       for (let j = 0; j < 8; j++) {
         const v = rnd(-.95, .95);
         strand(u => petal(.08 + .92 * u, v), 29, mul(colors[2], .59), .42);
@@ -280,7 +280,7 @@ function* buildParticleModel(kind) {
       for (let i = 0; i < 112; i++) {
         const u = rand();
         const w = L * (.064 * u + rnd(-.01, .01));
-        put(points, fr.pt([cos(angle) * w, sin(angle) * w, L * (.08 + .39 * u)]), u > .86 ? [.98, .74, .4] : [.91, .56, .65], zero, rand(), 0);
+        put(points, fr.pt([cos(angle) * w, sin(angle) * w, L * (.08 + .39 * u)]), u > .86 ? [.98, .74, .4] : [.77, .57, .94], zero, rand(), 0);
       }
     }
   }
@@ -288,9 +288,9 @@ function* buildParticleModel(kind) {
   function bow() {
     // Ribbon loops and loose ends are strips of silk with a rolling edge.
     const knot = [0, -1.76, .062];
-    const rose = [.59, .105, .26];
-    const blush = [1, .81, .86];
-    const edge = [1, .85, .89];
+    const violet = [.32, .13, .64];
+    const lavender = [.87, .78, 1];
+    const edge = [.94, .88, 1];
 
     function silk(a, b, c, d, width, tilt, twist, light, n) {
       const at = t => bez(a, b, c, d, t);
@@ -309,7 +309,7 @@ function* buildParticleModel(kind) {
         const v = rnd(-1, 1);
         const p = pos(t, v);
         const glint = pow(.5 + .5 * cos(tilt * 2 + twist * 2 * t + v * .52), 3);
-        const col = mix3(rose, blush, clamp(.19 + .66 * glint + .14 * v + .31 * pow(abs(v), 10)));
+        const col = mix3(violet, lavender, clamp(.19 + .66 * glint + .14 * v + .31 * pow(abs(v), 10)));
         put(points, p, mul(col, light * rnd(.71, 1.13)), zero, rand(), 0);
       }
 
@@ -328,7 +328,7 @@ function* buildParticleModel(kind) {
       const v = rnd(0, TAU);
       const r = sqrt(1 - u * u);
       const p = add(knot, [.119 * r * cos(v), .086 * u, .079 * r * sin(v) + .062]);
-      put(points, p, mix3(rose, blush, clamp(.58 + .33 * u - .25 * cos(v) + .1 * sin(v * 6))), zero, rand(), 0);
+      put(points, p, mix3(violet, lavender, clamp(.58 + .33 * u - .25 * cos(v) + .1 * sin(v * 6))), zero, rand(), 0);
     }
   }
 
@@ -390,7 +390,7 @@ function* buildParticleModel(kind) {
       const x = r * d * sin(a) ** 3;
       const y = r * d * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)) / 16;
       const p = [x + .055, y + .17, rnd(-.16, .16) + rr * sin(b) * .39];
-      const hue = mix3([.87, .022, .22], [1, .71, .84], rand() ** 2);
+      const hue = mix3([.53, .095, .99], [.91, .75, 1], rand() ** 2);
       const color = mul(hue, rnd(.42, 1.25));
       put(points, p, color, zero, rand(), 0);
       if (i % 9 === 0) put(sparks, p, hue, zero, rand(), 0);
@@ -404,7 +404,7 @@ function* buildParticleModel(kind) {
     // Pick luminous petal points for the soft glow pass.
     const p = points.values;
     for (let i = 0; i < points.count * 11; i += 11) {
-      if (p[i + 9] > .94 && p[i + 5] > .69 && p[i + 3] > .44) {
+      if (p[i + 9] > .94 && p[i + 5] > .82 && p[i + 3] > .56) {
         if (sparks.count * 11 === sparks.values.length) break;
         sparks.values.set(p.subarray(i, i + 11), sparks.count++ * 11);
       }

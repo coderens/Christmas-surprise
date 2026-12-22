@@ -189,7 +189,7 @@ function createParticles(cv, motion) {
 
   // A small additive halo for the software renderer.
   const amberHalo = halo('255,182,64');
-  const roseHalo = halo('255,59,129');
+  const violetHalo = halo('166,80,255');
 
   function halo(rgb) {
     const a = document.createElement('canvas');
@@ -229,7 +229,7 @@ function createParticles(cv, motion) {
       const radius = ps * (k === 4 ? 39 : k === 3 ? 22 : k > 0 ? 8 * k : 4.6);
       const intensity = k === 4 ? .087 : k === 3 ? .38 : k > 0 ? .95 : mode === 'heart' ? .25 : .12;
       ctx.globalAlpha = pulse * fade * intensity;
-      ctx.drawImage(warm ? amberHalo : roseHalo, X - radius, Y - radius, 2 * radius, 2 * radius);
+      ctx.drawImage(warm ? amberHalo : violetHalo, X - radius, Y - radius, 2 * radius, 2 * radius);
     }
     ctx.restore();
   }

@@ -13,7 +13,7 @@ function createTree(screen, drawGifts, motion) {
     ['#033426', '#03573a', '#097344', '#0e9750', '#26b962', '#54df82', '#a1f598'],
     ['#8e081e', '#b7041e', '#d90921', '#f6172b', '#ff3845', '#ff6764', '#ffb199'],
     ['#5e2c05', '#94520a', '#cb7811', '#f7ac30', '#ffce55', '#ffe699', '#fff4ca'],
-    ['#83123b', '#d12067', '#fb317e', '#ff589c', '#ff85b9', '#ffc5dc', '#fff3ef'],
+    ['#411074', '#7024c5', '#9744fc', '#b469ff', '#cb94ff', '#e7c6ff', '#faf4ff'],
     ['#252836', '#373a4f', '#505869', '#687083', '#8a94a4', '#b5bfd2', '#e3edfa'],
     ['#1b3d1d', '#386126', '#538931', '#86ad45', '#a8ce5f', '#d5f78b', '#f7f6b6'],
     ['#391913', '#612d1c', '#8a4224', '#ac6139', '#e38651', '#fab378', '#fbcea0']
@@ -39,7 +39,7 @@ function createTree(screen, drawGifts, motion) {
   });
 
   const glyph = (family, tone, letter) => 1 + letter + n * (family * 7 + Math.max(0, Math.min(6, tone | 0)));
-  let W, H, cols, rows, cw, ch, grid, depth, snow, off, lights, rose, sw, sh;
+  let W, H, cols, rows, cw, ch, grid, depth, snow, off, lights, petalGlow, sw, sh;
 
   function setSize() {
     const d = Math.min(2.5, Math.max(1.5, devicePixelRatio || 1));
@@ -76,7 +76,7 @@ function createTree(screen, drawGifts, motion) {
     }
     snow = Array.from({ length: 260 }, () => ({ x: unit(), y: unit(), s: unit(), a: unit() * TAU }));
     lights = makeHalo();
-    rose = makeHalo(true);
+    petalGlow = makeHalo(true);
   }
 
   function stamp(context, x, y, id) {
@@ -84,13 +84,13 @@ function createTree(screen, drawGifts, motion) {
     context.drawImage(atlas, (i % n) * gw, Math.floor(i / n) * gh, gw, gh, (x - .09) * cw, (y - .055) * ch, 1.18 * cw, 1.11 * ch);
   }
 
-  function makeHalo(pink = false) {
+  function makeHalo(isPetal = false) {
     const a = document.createElement('canvas');
     a.width = a.height = 80;
     const g = a.getContext('2d');
     const r = g.createRadialGradient(40, 40, 0, 40, 40, 40);
-    const colors = pink
-      ? ['#ff4783af', '#fc317692', '#f5215e35', '#ef215500']
+    const colors = isPetal
+      ? ['#c07affaf', '#a944ff92', '#8622f535', '#7921ef00']
       : ['#fff5c0', '#ffdd91a9', '#ffaf442f', '#ff960000'];
     [0, .11, .4, 1].forEach((s, i) => r.addColorStop(s, colors[i]));
     g.fillStyle = r;
@@ -134,7 +134,7 @@ function createTree(screen, drawGifts, motion) {
     if (i % 112 === 0) bulbs.push({ x: sin(a) * (r + .02), z: cos(a) * (r + .02), y: h + .012, k: unit() * 6 });
   }
 
-  // Two whorls of pink petals and folded green leaves, arranged around
+  // Two whorls of purple petals and folded green leaves, arranged around
   // the circumference instead of a single row facing the camera.
   for (const [h, count, start] of [[.085, 11, .26], [.273, 9, -.16], [.465, 7, .24], [.645, 5, -.11], [.805, 3, .24]]) {
     for (let i = 0; i < count; i++) {
@@ -204,7 +204,7 @@ function createTree(screen, drawGifts, motion) {
       const y = (f.y + time * (.012 + .021 * f.s)) % 1 * H;
       const r = Math.max(1.1, (.29 + f.s * f.s * 1.24) * W / 660);
       pen.globalAlpha = (.26 + .52 * f.s) * (.8 + .2 * sin(time * 1.2 + f.a));
-      pen.fillStyle = f.s > .82 ? '#fff7fd' : '#bdd0e3';
+      pen.fillStyle = f.s > .82 ? '#faf7ff' : '#bdd0e3';
       pen.fillRect(x, y, r * 1.3, r * 1.3);
     }
 
@@ -288,7 +288,7 @@ function createTree(screen, drawGifts, motion) {
     for (const [x, y, z, s] of petalLight) {
       if (depth[(y | 0) * cols + (x | 0)] > z + .15) continue;
       const r = 8.6 * s * cw;
-      pen.drawImage(rose, x * cw - r, y * ch - r, 2 * r, 2 * r);
+      pen.drawImage(petalGlow, x * cw - r, y * ch - r, 2 * r, 2 * r);
     }
 
     for (const [x, y, s, z] of highlights) {

@@ -67,7 +67,7 @@ function createLetter(onClose) {
     return art;
   }
 
-  // A folded envelope printed in tiny pink characters, with a contrasting inscription.
+  // A folded envelope printed in tiny lavender characters, with a contrasting inscription.
   function makeEnvelope() {
     const points = [];
     const marks = {
@@ -105,16 +105,16 @@ function createLetter(onClose) {
         else if (dy < fold) light -= .14;
         if (edge || abs(dy - flap) < .043) light = 1.12;
 
-        let color = 'rgb(' + [255, 137 + 16 * dx, 173 + 28 * dy].map(a => Math.round(a * light)).join(',') + ')';
+        let color = 'rgb(' + [189 + 26 * dy, 145 + 16 * dx, 255].map(a => Math.round(a * light)).join(',') + ')';
         let char = chars[Math.floor(rnd() * 5 + (light < .69 ? 4 : 0))];
         if (edge) char = i === 0 || i === 74 ? '|' : '=';
         if (heart) {
           char = rnd() < .28 ? '#' : '@';
-          color = 'hsl(' + (337 + Math.floor(rnd() * 22)) + ' 97% ' + (60 + hy * 7 + 11 * rnd()) + '%)';
+          color = 'hsl(' + (260 + Math.floor(rnd() * 19)) + ' 97% ' + (60 + hy * 7 + 11 * rnd()) + '%)';
         }
         if (caption) {
           char = letter === '1' ? '@' : (rnd() < .5 ? '+' : '-');
-          color = letter === '1' ? '#ffe4ef' : '#893d60';
+          color = letter === '1' ? '#f3e9ff' : '#583593';
         }
         points.push({ x, y, color, char, heart });
       }
@@ -177,34 +177,34 @@ function createLetter(onClose) {
       p.translate(x, y);
       p.rotate(angle);
       p.scale(sx * (mirror ? -1 : 1), sy);
-      const [shadow, deep, pink, gloss, rim] = tone;
+      const [shadow, deep, midTone, gloss, rim] = tone;
 
       // Rear petals peek above the lip, leaving a distinct scalloped crown.
       shape('M-69 -106 Q-65 -144 -48 -153 Q-20 -143 -4 -127 Q10 -138 45 -161 Q68 -129 67 -90Z', grad(0, -177, 0, -95, gloss, deep, shadow), deep, 3);
-      shape('M-51 -78 C-49 -130 -27 -177 2 -198 C33 -171 46 -120 48 -75Z', grad(-52, -143, 45, -157, shadow, pink, gloss, deep), gloss, 3);
-      shape('M-51 -114 C-39 -145 -5 -161 17 -156 C54 -160 64 -115 53 -69 L-31 -44Z', grad(-5, -169, -1, -66, deep, shadow, deep, pink));
+      shape('M-51 -78 C-49 -130 -27 -177 2 -198 C33 -171 46 -120 48 -75Z', grad(-52, -143, 45, -157, shadow, midTone, gloss, deep), gloss, 3);
+      shape('M-51 -114 C-39 -145 -5 -161 17 -156 C54 -160 64 -115 53 -69 L-31 -44Z', grad(-5, -169, -1, -66, deep, shadow, deep, midTone));
 
       // Inner petal and two folded outer petals
-      shape('M-2 0 C-69 -11 -71 -115 -9 -165 C56 -118 63 -27 -2 0Z', grad(-26, -153, 29, -27, rim, gloss, pink, deep, shadow), gloss, 3);
-      shape('M-3 -3 C-18 -94 55 -119 69 -188 C95 -82 76 -16 -3 -3Z', grad(17, -160, 73, -47, rim, gloss, pink, deep), deep, 4);
+      shape('M-2 0 C-69 -11 -71 -115 -9 -165 C56 -118 63 -27 -2 0Z', grad(-26, -153, 29, -27, rim, gloss, midTone, deep, shadow), gloss, 3);
+      shape('M-3 -3 C-18 -94 55 -119 69 -188 C95 -82 76 -16 -3 -3Z', grad(17, -160, 73, -47, rim, gloss, midTone, deep), deep, 4);
       shape('M68 -179 C52 -113 3 -85 3 -36', null, rim, 5);
       shape('M38 -36 C62 -82 69 -105 68 -136', null, gloss, 2.8);
-      shape('M5 0 C-65 -2 -101 -79 -72 -191 C-55 -123 28 -106 33 -16 Q18 -3 5 0Z', grad(-66, -162, -13, -4, rim, gloss, pink, deep, shadow), deep, 3);
+      shape('M5 0 C-65 -2 -101 -79 -72 -191 C-55 -123 28 -106 33 -16 Q18 -3 5 0Z', grad(-66, -162, -13, -4, rim, gloss, midTone, deep, shadow), deep, 3);
       shape('M-71 -187 C-53 -117 24 -106 32 -25', null, rim, 5.2);
       shape('M-66 -142 C-48 -93 -14 -80 0 -20 M-58 -97 Q-53 -55 -28 -33', null, gloss, 3);
-      shape('M-11 -1 C32 -31 46 -88 75 -111 C80 -60 61 -3 3 1Z', grad(60, -110, 47, -3, gloss, pink, deep, shadow));
+      shape('M-11 -1 C32 -31 46 -88 75 -111 C80 -60 61 -3 3 1Z', grad(60, -110, 47, -3, gloss, midTone, deep, shadow));
       shape('M9 -18 C36 -47 44 -83 74 -110', null, gloss, 3.5);
-      shape('M-63 -70 Q-45 -21 -11 -11', null, pink, 4);
+      shape('M-63 -70 Q-45 -21 -11 -11', null, midTone, 4);
       p.restore();
     }
 
-    const rose = ['#8e173f', '#cc245a', '#f85088', '#ff9dbd', '#ffe0ea'];
-    const blush = ['#922042', '#d5396a', '#ff729f', '#ffb3c9', '#fff0f4'];
-    const berry = ['#85113e', '#c01755', '#ee367c', '#ff89b0', '#ffd4e3'];
+    const violet = ['#41138a', '#7724d9', '#a954ff', '#ce9eff', '#f1e4ff'];
+    const lilac = ['#572397', '#8c41d9', '#bd78ff', '#e1baff', '#faf0ff'];
+    const iris = ['#351183', '#601dce', '#9244ff', '#b790ff', '#eadcff'];
 
-    tulip(237, 208, -.036, .935, .985, rose, false);
-    tulip(111, 320, -.29, .814, .948, blush, true);
-    tulip(363, 299, .265, .805, .936, berry, false);
+    tulip(237, 208, -.036, .935, .985, violet, false);
+    tulip(111, 320, -.29, .814, .948, lilac, true);
+    tulip(363, 299, .265, .805, .936, iris, false);
 
     const rgba = p.getImageData(0, 0, 480, 620).data;
     const points = [];
@@ -313,17 +313,17 @@ function createLetter(onClose) {
       mix(cx, x, phase),
       mix(cy, rise - flowerScale * 138, phase),
       mix(span * .64, flowerScale * 352, phase),
-      [157 + 35 * phase, 44 - 7 * phase, 93 + 4 * phase].join(','),
+      [108 + 10 * phase, 53 - 7 * phase, 190 + 18 * phase].join(','),
       .178
     );
-    if (phase < 1) glow(cx, cy, env * 322, '159,42,88', .105 * (1 - phase));
+    if (phase < 1) glow(cx, cy, env * 322, '105,47,178', .105 * (1 - phase));
 
     for (const d of dust) {
       const px = d.u * w;
       const py = ((d.v * h - clock * (d.s * 9 + 3)) % h + h) % h;
       const side = phase === 1 && px > x + 210 * flowerScale && py > y - flowerScale * 300 ? .15 : 1;
       context.globalAlpha = side * (.13 + .33 * d.s) * (.6 + .4 * cos(d.a + clock * 1.9));
-      context.fillStyle = d.s < .56 ? '#f497c0' : '#ffcf9e';
+      context.fillStyle = d.s < .56 ? '#c19aff' : '#ffcf9e';
       context.fillRect(px + sin(d.a + clock * .5) * 4, py, .6 + d.s, .6 + d.s);
     }
     context.globalAlpha = 1;
@@ -339,7 +339,7 @@ function createLetter(onClose) {
 
     if (ms >= 610 && ms < 1650) {
       context.drawImage(postcard, cx - 245 * env, cy - 166 * env, 490 * env, 332 * env);
-      glow(cx, cy + 10 * env, 80 * env, '255,28,88', .26 + .12 * sin(clock * 10));
+      glow(cx, cy + 10 * env, 80 * env, '155,54,255', .26 + .12 * sin(clock * 10));
       return;
     }
 
