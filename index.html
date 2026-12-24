@@ -8,7 +8,9 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="card.css">
+  <link rel="stylesheet" href="./styles/card.css">
+  <link rel="stylesheet" href="./styles/letter.css">
+  <script type="module" src="./scripts/app.js"></script>
 </head>
 <body>
 
@@ -39,7 +41,7 @@
 
   <!-- 3D Flowers View -->
   <div id="flowers" hidden>
-    <canvas id="gl" role="img" aria-label="Seven purple tulips tied with a lavender ribbon."></canvas>
+    <canvas id="gl" role="img" aria-label="Five luminous purple tulips on gently curved green stems. Drag to rotate."></canvas>
     <h2 id="badge">flowers for you</h2>
     <div id="hint">
       <span class="desktop">Drag to rotate<i>·</i>Scroll to zoom</span>
@@ -61,7 +63,13 @@
   <!-- Letter Dialog -->
   <dialog id="mail" aria-label="A letter for you">
     <div id="mail-actions">
-      <button type="button" id="replay-mail" class="mail-action">Read now</button>
+      <button type="button" id="replay-mail" class="mail-action">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/>
+        </svg>
+        <span>Read now</span>
+      </button>
       <button type="button" id="close-mail" class="mail-action" autofocus aria-label="Close letter and return to tree">
         <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
           <path d="m6 6 12 12M18 6 6 18"/>
@@ -90,7 +98,7 @@
   </dialog>
 
   <noscript>
-    <p style="position:fixed;inset:40% 10%;color:white;text-align:center">Enable JavaScript to view the flowers and letter.</p>
+    <p>Enable JavaScript to view the flowers and letter.</p>
   </noscript>
 
   <!-- Music Control & Audio Element -->
@@ -106,16 +114,9 @@
     </svg>
   </button>
 
-  <audio hidden id="song" autoplay loop playsinline preload="auto" src="Music/take-a-chance-with-me.mp3"></audio>
-
-  <script src="Js/math.js"></script>
-  <script src="Js/models.js"></script>
-  <script src="Js/particles.js"></script>
-  <script src="Js/presents.js"></script>
-  <script src="Js/tree.js"></script>
-  <script src="Js/opening.js"></script>
-  <script src="Js/letter.js"></script>
-  <script src="Js/music.js"></script>
-  <script src="Js/app.js"></script>
+  <audio hidden id="song" autoplay loop playsinline preload="auto">
+    <source src="./Music/take-a-chance-with-me.m4a" type="audio/mp4">
+    <source src="./Music/take-a-chance-with-me.mp3" type="audio/mpeg">
+  </audio>
 </body>
 </html>

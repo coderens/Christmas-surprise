@@ -1,9 +1,8 @@
-'use strict';
-
 // Both buttons control the same uninterrupted audio track.
-function setupMusic() {
+export function setupMusic() {
   const song = document.getElementById('song');
   const sound = document.getElementById('sound');
+  const trackTitle = sound.title;
   const mailSound = sound.cloneNode(true);
   mailSound.id = 'mail-sound';
   document.getElementById('close-mail').before(mailSound);
@@ -14,7 +13,7 @@ function setupMusic() {
 
   function update() {
     const active = !song.paused && !song.ended && !song.error;
-    const label = (active ? 'Pause' : 'Play') + ' Take A Chance With Me by NIKI';
+    const label = active ? `Pause ${trackTitle}` : `Play ${trackTitle}`;
     for (const button of controls) {
       button.classList.toggle('playing', active);
       button.setAttribute('aria-label', label);
@@ -43,19 +42,31 @@ function setupMusic() {
   // A browser may need a real tap or key press before it permits sound.
   function firstGesture(event) {
     if (manuallyPaused || event.target.closest?.('.sound')) return;
-    if (event.type === 'keydown' && (event.repeat || event.altKey ||
-        event.metaKey || event.ctrlKey || !['Enter', ' '].includes(event.key))) return;
+    if (
+      event.type === 'keydown' &&
+      (event.repeat ||
+        event.altKey ||
+        event.metaKey ||
+        event.ctrlKey ||
+        !['Enter', ' '].includes(event.key))
+    )
+      return;
     if (event.type === 'pointerdown' && event.pointerType !== 'mouse') return;
     playMusic();
   }
 
-  for (const event of gestures) document.addEventListener(event, firstGesture, { capture: true, passive: true });
+  for (const event of gestures)
+    document.addEventListener(event, firstGesture, { capture: true, passive: true });
   for (const button of controls) button.addEventListener('click', toggle);
   for (const event of ['play', 'pause', 'ended', 'error']) song.addEventListener(event, update);
-  song.addEventListener('playing', () => {
-    for (const event of gestures) document.removeEventListener(event, firstGesture, true);
-    update();
-  }, { once: true });
+  song.addEventListener(
+    'playing',
+    () => {
+      for (const event of gestures) document.removeEventListener(event, firstGesture, true);
+      update();
+    },
+    { once: true }
+  );
 
   update();
   playMusic();
